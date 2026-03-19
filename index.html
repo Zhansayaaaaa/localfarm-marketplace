@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Marketplace for Local Farmers</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-nav">
+        <div class="logo">
+          <span class="logo-mark">🍃</span>
+          <div class="logo-text">
+            <span class="logo-title">LocalFarm</span>
+            <span class="logo-subtitle">Online Marketplace for Local Farmers</span>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <button class="nav-link" data-page="home">Home</button>
+          <button class="nav-link" data-page="catalog">Products</button>
+          <button class="nav-link" data-page="dashboard">Farmer Dashboard</button>
+          <button class="nav-link" data-page="cart">Cart</button>
+        </nav>
+        <div class="nav-auth">
+          <button class="btn ghost" data-page="login">Login</button>
+          <button class="btn primary" data-page="register">Create Account</button>
+        </div>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+        </button>
+      </header>
+
+      <main id="app">
+        <!-- HOME PAGE -->
+        <section class="page page-active" id="page-home">
+          <section class="hero">
+            <div class="hero-content">
+              <p class="hero-kicker">Fresh • Local • Sustainable</p>
+              <h1>Buy Fresh Products Directly from Local Farmers</h1>
+              <p class="hero-text">
+                Discover seasonal vegetables, fruits, dairy, honey and more straight from nearby
+                farms. Support local communities while enjoying the freshest ingredients.
+              </p>
+              <div class="hero-actions">
+                <button class="btn primary" data-page="catalog">Shop Now</button>
+                <button class="btn secondary" data-page="register">Become a Farmer</button>
+              </div>
+              <div class="hero-stats">
+                <div class="stat">
+                  <span class="stat-number">50+</span>
+                  <span class="stat-label">Local farms</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-number">300+</span>
+                  <span class="stat-label">Fresh products</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-number">24h</span>
+                  <span class="stat-label">Average delivery</span>
+                </div>
+              </div>
+            </div>
+            <div class="hero-media">
+              <div class="hero-main-image">
+                <img
+                  src="https://images.pexels.com/photos/2255935/pexels-photo-2255935.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  alt="Fresh vegetables from local farm"
+                />
+              </div>
+              <div class="hero-secondary-grid">
+                <img
+                  src="https://images.pexels.com/photos/1999431/pexels-photo-1999431.jpeg?auto=compress&cs=tinysrgb&w=800"
+                  alt="Fruit crates at a farmer's market"
+                />
+                <img
+                  src="https://images.pexels.com/photos/735423/pexels-photo-735423.jpeg?auto=compress&cs=tinysrgb&w=800"
+                  alt="Basket with fresh vegetables"
+                />
+                <img
+                  src="https://images.pexels.com/photos/5529567/pexels-photo-5529567.jpeg?auto=compress&cs=tinysrgb&w=800"
+                  alt="Farmer holding fresh tomatoes"
+                />
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="section-header">
+              <h2>Why LocalFarm?</h2>
+              <p>
+                We connect you directly with nearby farmers to reduce middlemen, increase farmer
+                income, and bring you fresher, healthier food.
+              </p>
+            </div>
+            <div class="feature-grid">
+              <article class="feature-card">
+                <div class="feature-icon">🥦</div>
+                <h3>Fresh & Seasonal</h3>
+                <p>
+                  All products are harvested at peak ripeness for maximum flavor and nutrition.
+                </p>
+              </article>
+              <article class="feature-card">
+                <div class="feature-icon">🤝</div>
+                <h3>Support Local Farmers</h3>
+                <p>
+                  Your purchase goes directly to family farms in your region, not large
+                  intermediaries.
+                </p>
+              </article>
+              <article class="feature-card">
+                <div class="feature-icon">🚚</div>
+                <h3>Fast Delivery</h3>
+                <p>
+                  Flexible delivery options from same‑day pickup to eco‑friendly next‑day shipping.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="section-header section-header-row">
+              <div>
+                <h2>Featured Products</h2>
+                <p>Hand‑picked seasonal favorites from trusted local farmers.</p>
+              </div>
+              <button class="btn ghost" data-page="catalog">View All Products</button>
+            </div>
+            <div class="product-grid" id="featured-products"></div>
+          </section>
+        </section>
+
+        <!-- PRODUCT CATALOG -->
+        <section class="page" id="page-catalog">
+          <section class="section section-tight">
+            <div class="section-header section-header-row">
+              <div>
+                <h2>Product Catalog</h2>
+                <p>Browse all fresh products from our local farmers.</p>
+              </div>
+              <div class="catalog-filters">
+                <input
+                  type="text"
+                  id="search-input"
+                  class="input"
+                  placeholder="Search for apples, honey, milk..."
+                />
+                <select id="category-filter" class="input">
+                  <option value="">All categories</option>
+                  <option value="Vegetables">Vegetables</option>
+                  <option value="Fruits">Fruits</option>
+                  <option value="Dairy">Dairy</option>
+                  <option value="Honey">Honey</option>
+                  <option value="Bakery">Bakery</option>
+                </select>
+              </div>
+            </div>
+            <div class="product-grid" id="catalog-products"></div>
+          </section>
+        </section>
+
+        <!-- PRODUCT DETAILS -->
+        <section class="page" id="page-product-details">
+          <section class="section section-tight">
+            <button class="link-back" data-page="catalog">← Back to catalog</button>
+            <div class="product-details" id="product-details-container"></div>
+          </section>
+        </section>
+
+        <!-- REGISTRATION PAGE -->
+        <section class="page" id="page-register">
+          <section class="auth-layout">
+            <div class="auth-card">
+              <h2>Create Account</h2>
+              <p class="auth-subtitle">
+                Join LocalFarm to order fresh products or start selling your farm goods.
+              </p>
+              <form id="register-form" class="form">
+                <div class="form-row">
+                  <label for="register-name">Full name</label>
+                  <input
+                    type="text"
+                    id="register-name"
+                    required
+                    class="input"
+                    placeholder="Aruzhan Seidakhmet"
+                  />
+                </div>
+                <div class="form-row">
+                  <label for="register-email">Email</label>
+                  <input
+                    type="email"
+                    id="register-email"
+                    required
+                    class="input"
+                    placeholder="you@example.com"
+                  />
+                </div>
+                <div class="form-row">
+                  <label for="register-phone">Phone number</label>
+                  <input
+                    type="tel"
+                    id="register-phone"
+                    required
+                    class="input"
+                    placeholder="+7 777 123 45 67"
+                  />
+                </div>
+                <div class="form-row">
+                  <label for="register-password">Password</label>
+                  <input type="password" id="register-password" required class="input" />
+                </div>
+                <div class="form-row">
+                  <label for="register-confirm-password">Confirm password</label>
+                  <input type="password" id="register-confirm-password" required class="input" />
+                </div>
+                <div class="form-row form-row-inline">
+                  <label class="checkbox">
+                    <input type="checkbox" id="register-farmer" />
+                    <span>I am a farmer and want to sell products</span>
+                  </label>
+                </div>
+                <button type="submit" class="btn primary full-width">Create Account</button>
+              </form>
+              <p class="auth-footer">
+                Already have an account?
+                <button type="button" class="link-inline" data-page="login">Login</button>
+              </p>
+            </div>
+          </section>
+        </section>
+
+        <!-- LOGIN PAGE -->
+        <section class="page" id="page-login">
+          <section class="auth-layout">
+            <div class="auth-card">
+              <h2>Welcome back</h2>
+              <p class="auth-subtitle">Login to manage your orders or farmer dashboard.</p>
+              <form id="login-form" class="form">
+                <div class="form-row">
+                  <label for="login-identifier">Email or username</label>
+                  <input
+                    type="text"
+                    id="login-identifier"
+                    required
+                    class="input"
+                    placeholder="you@example.com"
+                  />
+                </div>
+                <div class="form-row">
+                  <label for="login-password">Password</label>
+                  <input type="password" id="login-password" required class="input" />
+                </div>
+                <button type="submit" class="btn primary full-width">Login</button>
+              </form>
+              <div class="auth-footer auth-footer-row">
+                <button class="link-inline" type="button">Forgot password?</button>
+                <button class="link-inline" type="button" data-page="register">
+                  Create new account
+                </button>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- FARMER DASHBOARD -->
+        <section class="page" id="page-dashboard">
+          <section class="section section-tight">
+            <div class="section-header">
+              <h2>Farmer Dashboard</h2>
+              <p>Manage your products and view incoming orders.</p>
+            </div>
+            <div class="dashboard-grid">
+              <div class="dashboard-column">
+                <h3>Add / Edit Product</h3>
+                <form id="farmer-product-form" class="form">
+                  <input type="hidden" id="farmer-product-id" />
+                  <div class="form-row">
+                    <label for="farmer-product-name">Product name</label>
+                    <input
+                      type="text"
+                      id="farmer-product-name"
+                      required
+                      class="input"
+                      placeholder="Organic tomatoes"
+                    />
+                  </div>
+                  <div class="form-row">
+                    <label for="farmer-product-category">Category</label>
+                    <select id="farmer-product-category" required class="input">
+                      <option value="">Select category</option>
+                      <option value="Vegetables">Vegetables</option>
+                      <option value="Fruits">Fruits</option>
+                      <option value="Dairy">Dairy</option>
+                      <option value="Honey">Honey</option>
+                      <option value="Bakery">Bakery</option>
+                    </select>
+                  </div>
+                  <div class="form-row">
+                    <label for="farmer-product-price">Price (per kg / item)</label>
+                    <input
+                      type="number"
+                      id="farmer-product-price"
+                      required
+                      class="input"
+                      min="0"
+                      step="0.01"
+                      placeholder="1500"
+                    />
+                  </div>
+                  <div class="form-row">
+                    <label for="farmer-product-image">Image URL</label>
+                    <input
+                      type="url"
+                      id="farmer-product-image"
+                      required
+                      class="input"
+                      placeholder="https://..."
+                    />
+                  </div>
+                  <div class="form-row">
+                    <label for="farmer-product-description">Short description</label>
+                    <textarea
+                      id="farmer-product-description"
+                      rows="3"
+                      class="input"
+                      placeholder="Sweet, juicy and freshly harvested."
+                    ></textarea>
+                  </div>
+                  <button type="submit" class="btn primary full-width">Save Product</button>
+                </form>
+              </div>
+              <div class="dashboard-column">
+                <div class="dashboard-section">
+                  <div class="dashboard-section-header">
+                    <h3>Your Products</h3>
+                  </div>
+                  <div class="table-wrapper">
+                    <table class="table">
+                      <thead>
+                        <tr>
+                          <th>Name</th>
+                          <th>Category</th>
+                          <th>Price</th>
+                          <th></th>
+                        </tr>
+                      </thead>
+                      <tbody id="farmer-products-table"></tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="dashboard-section">
+                  <div class="dashboard-section-header">
+                    <h3>Recent Orders</h3>
+                  </div>
+                  <div class="empty-state">
+                    <p>No orders yet. Once customers start purchasing your products, orders will appear here.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- SHOPPING CART -->
+        <section class="page" id="page-cart">
+          <section class="section section-tight">
+            <div class="section-header section-header-row">
+              <div>
+                <h2>Your Cart</h2>
+                <p>Review your selected products before checkout.</p>
+              </div>
+              <button class="btn ghost" data-page="catalog">Continue Shopping</button>
+            </div>
+            <div class="cart-layout">
+              <div class="cart-items" id="cart-items"></div>
+              <aside class="cart-summary">
+                <h3>Order Summary</h3>
+                <div class="summary-row">
+                  <span>Items</span>
+                  <span id="cart-items-count">0</span>
+                </div>
+                <div class="summary-row">
+                  <span>Subtotal</span>
+                  <span id="cart-subtotal">₸0</span>
+                </div>
+                <div class="summary-row">
+                  <span>Delivery</span>
+                  <span id="cart-delivery">₸0</span>
+                </div>
+                <div class="summary-row summary-row-total">
+                  <span>Total</span>
+                  <span id="cart-total">₸0</span>
+                </div>
+                <button class="btn primary full-width" id="proceed-to-checkout">
+                  Proceed to Checkout
+                </button>
+              </aside>
+            </div>
+          </section>
+        </section>
+
+        <!-- CHECKOUT / PAYMENT -->
+        <section class="page" id="page-checkout">
+          <section class="section section-tight">
+            <div class="section-header">
+              <h2>Checkout</h2>
+              <p>Enter your delivery details and choose a payment method.</p>
+            </div>
+            <div class="checkout-layout">
+              <form id="checkout-form" class="form">
+                <div class="form-row">
+                  <label for="checkout-name">Full name</label>
+                  <input
+                    type="text"
+                    id="checkout-name"
+                    required
+                    class="input"
+                    placeholder="Aruzhan Seidakhmet"
+                  />
+                </div>
+                <div class="form-row">
+                  <label for="checkout-phone">Phone number</label>
+                  <input
+                    type="tel"
+                    id="checkout-phone"
+                    required
+                    class="input"
+                    placeholder="+7 777 123 45 67"
+                  />
+                </div>
+                <div class="form-row">
+                  <label for="checkout-address">Delivery address</label>
+                  <textarea
+                    id="checkout-address"
+                    rows="3"
+                    required
+                    class="input"
+                    placeholder="City, street, house, apartment"
+                  ></textarea>
+                </div>
+                <div class="form-row">
+                  <label for="checkout-delivery-method">Delivery method</label>
+                  <select id="checkout-delivery-method" required class="input">
+                    <option value="courier">Courier delivery</option>
+                    <option value="pickup">Pickup from farm / pickup point</option>
+                  </select>
+                </div>
+
+                <div class="form-row">
+                  <span class="label-block">Payment method</span>
+                  <div class="radio-group">
+                    <label class="radio">
+                      <input
+                        type="radio"
+                        name="payment-method"
+                        value="card"
+                        checked
+                        id="payment-card"
+                      />
+                      <span>Bank card (Visa / MasterCard)</span>
+                    </label>
+                    <label class="radio">
+                      <input type="radio" name="payment-method" value="online" />
+                      <span>Online payment</span>
+                    </label>
+                    <label class="radio">
+                      <input type="radio" name="payment-method" value="cod" id="payment-cod" />
+                      <span>Cash on delivery</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div id="card-details" class="card-details">
+                  <div class="form-row">
+                    <label for="card-number">Card number</label>
+                    <input
+                      type="text"
+                      id="card-number"
+                      class="input"
+                      placeholder="0000 0000 0000 0000"
+                    />
+                  </div>
+                  <div class="form-row form-row-inline">
+                    <div>
+                      <label for="card-expiry">Expiry date</label>
+                      <input
+                        type="text"
+                        id="card-expiry"
+                        class="input"
+                        placeholder="MM/YY"
+                      />
+                    </div>
+                    <div>
+                      <label for="card-cvv">CVV</label>
+                      <input
+                        type="password"
+                        id="card-cvv"
+                        class="input"
+                        placeholder="***"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn primary full-width">Confirm Order</button>
+              </form>
+
+              <aside class="checkout-summary">
+                <h3>Order Summary</h3>
+                <div id="checkout-items"></div>
+                <div class="summary-row summary-row-total">
+                  <span>Total to pay</span>
+                  <span id="checkout-total">₸0</span>
+                </div>
+              </aside>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-main">
+          <div>
+            <h4>LocalFarm</h4>
+            <p>
+              Fresh, local and sustainable food directly from nearby farmers. Order online and
+              support your community.
+            </p>
+          </div>
+          <div class="footer-grid">
+            <div>
+              <h5>Marketplace</h5>
+              <button class="link-inline" data-page="catalog">Browse products</button><br />
+              <button class="link-inline" data-page="register">Become a farmer</button>
+            </div>
+            <div>
+              <h5>Support</h5>
+              <span class="footer-text">Help center</span><br />
+              <span class="footer-text">Delivery & payment</span>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span id="current-year"></span> LocalFarm. All rights reserved.</span>
+        </div>
+      </footer>
+
+      <div id="toast" class="toast" aria-live="polite"></div>
+
+      <div id="payment-success-modal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+          <h3>Payment Successful</h3>
+          <p>Your order has been confirmed. Thank you for supporting local farmers!</p>
+          <p class="order-id">
+            Order number: <span id="order-id"></span>
+          </p>
+          <button class="btn primary full-width" id="close-modal">Back to Home</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
